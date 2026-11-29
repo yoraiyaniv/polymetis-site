@@ -1,0 +1,16 @@
+---
+import { content } from '../content';
+const s = content.statement;
+---
+
+<section class="section !border-t-0 bg-bg-2" aria-label="Statement">
+  <div class="wrap">
+    <h2
+      class="text-[2.4rem] font-[680] leading-[1.02] tracking-[-0.035em] [text-wrap:balance] sm:text-6xl lg:text-[5.5rem]"
+      data-reveal
+    >
+      {s.line1}
+      <span class="block text-accent">{s.line2}</span>
+    </h2>
+  </div>
+</section>

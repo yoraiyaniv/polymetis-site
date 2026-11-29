@@ -1,0 +1,305 @@
+---
+import { config } from '../config';
+import { content } from '../content';
+import { demoSteps } from '../demo-script';
+import { renderStep, panelTitle } from '../demo-render';
+
+const d = content.demo;
+const last = demoSteps.length - 1;
+// Static frame for no-JS readers: the moment the lesson is served.
+const initial = renderStep(demoSteps[last]!);
+const video = config.demoVideo;
+---
+
+<section id={d.id} class="section" aria-labelledby="demo-title">
+  <div class="wrap">
+    <div class="flex flex-wrap items-end justify-between gap-6">
+      <div>
+        <p class="eyebrow" data-reveal>
+          {d.eyebrow}
+        </p>
+        <h2 id="demo-title" class="h2 mt-4 max-w-3xl" data-reveal>
+          {d.title}
+        </h2>
+        <p class="lead mt-5" data-reveal>
+          {d.intro}
+        </p>
+      </div>
+      <div
+        class="hidden gap-1 rounded-xl border border-line bg-surface p-1 text-sm"
+        role="tablist"
+        aria-label="Demo format"
+        data-demo-tabs
+      >
+        <button
+          type="button"
+          role="tab"
+          id="tab-interactive"
+          aria-controls="demo-interactive"
+          aria-selected="true"
+          class="demo-tab rounded-lg px-4 py-2 font-medium"
+        >
+          {d.tabs.interactive}
+        </button>
+        <button
+          type="button"
+          role="tab"
+          id="tab-video"
+          aria-controls="demo-video"
+          aria-selected="false"
+          tabindex="-1"
+          class="demo-tab rounded-lg px-4 py-2 font-medium"
+        >
+          {d.tabs.video}
+        </button>
+      </div>
+    </div>
+
+    <!-- Interactive replay -->
+    <div
+      id="demo-interactive"
+      role="tabpanel"
+      aria-labelledby="tab-interactive"
+      class="mt-10"
+      data-demo
+      data-total={demoSteps.length}
+    >
+      <div class="card overflow-hidden">
+        <div class="flex items-center justify-between gap-3 border-b border-line bg-surface-2 px-4 py-3">
+          <p class="font-mono text-xs text-fg-3">Service console</p>
+          <p
+            class="rounded-full border border-accent/50 bg-accent-soft px-2.5 py-0.5 font-mono text-[0.7rem] font-semibold text-accent"
+            data-testid="simulated-badge"
+          >
+            {d.badge}
+          </p>
+        </div>
+        <div class="grid lg:h-[34rem] lg:grid-cols-[13.5rem_1fr_19rem]">
+          <section
+            class="border-b border-line p-5 lg:border-b-0 lg:border-r"
+            aria-label="Case record"
+            data-demo-record
+            set:html={initial.record}
+          />
+          <section
+            class="flex min-h-0 flex-col border-b border-line lg:border-b-0 lg:border-r"
+            aria-label="Transcript"
+          >
+            <p class="border-b border-line px-5 py-3 text-xs font-medium text-fg-3">Transcript</p>
+            <ol
+              class="dc-transcript h-[22rem] overflow-y-auto p-5 lg:h-auto lg:flex-1"
+              data-demo-transcript
+              set:html={initial.transcript}
+            />
+          </section>
+          <section class="min-h-[17rem] p-5" aria-label={`${panelTitle} panel`}>
+            <p class="mb-3 flex items-center gap-2 text-xs font-semibold text-fg">
+              <span
+                class="grid h-5 w-5 place-items-center rounded bg-accent text-[0.65rem] text-accent-fg"
+                aria-hidden="true"
+              >
+                {panelTitle.charAt(0)}
+              </span>
+              {panelTitle}
+            </p>
+            <div data-demo-panel set:html={initial.panel} />
+          </section>
+        </div>
+
+        <!-- Controls -->
+        <div class="border-t border-line bg-surface-2 px-4 py-4 sm:px-5">
+          <div
+            class="h-1 overflow-hidden rounded-full bg-line"
+            role="progressbar"
+            aria-label={d.controls.progress}
+            aria-valuemin="1"
+            aria-valuemax={demoSteps.length}
+            aria-valuenow={demoSteps.length}
+            data-demo-progress
+          >
+            <div
+              class="h-full rounded-full bg-accent transition-[width] duration-500"
+              style="width:100%"
+              data-demo-bar
+            ></div>
+          </div>
+          <div class="mt-4 flex flex-wrap items-center gap-3">
+            <div class="hidden items-center gap-2" data-demo-controls>
+              <button
+                type="button"
+                class="btn btn-ghost !h-11 !w-11 !p-0"
+                data-demo-restart
+                aria-label={d.controls.restart}
+              >
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  aria-hidden="true"
+                >
+                  <path d="M2.5 8a5.5 5.5 0 1 0 1.7-4M2.5 2v3h3" />
+                </svg>
+              </button>
+              <button
+                type="button"
+                class="btn btn-ghost !h-11 !w-11 !p-0"
+                data-demo-back
+                aria-label={d.controls.back}
+              >
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  aria-hidden="true"
+                >
+                  <path d="M10 3 5 8l5 5" />
+                </svg>
+              </button>
+              <button
+                type="button"
+                class="btn btn-primary !h-11 min-w-[6.5rem]"
+                data-demo-play
+                data-label-play={d.controls.play}
+                data-label-pause={d.controls.pause}
+              >
+                {d.controls.play}
+              </button>
+              <button
+                type="button"
+                class="btn btn-ghost !h-11 !w-11 !p-0"
+                data-demo-next
+                aria-label={d.controls.next}
+              >
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  aria-hidden="true"
+                >
+                  <path d="m6 3 5 5-5 5" />
+                </svg>
+              </button>
+            </div>
+            <p class="font-mono text-xs text-fg-3" data-demo-count>
+              {d.controls.stepOf(demoSteps.length, demoSteps.length)}
+            </p>
+          </div>
+          <p
+            class="mt-3 min-h-[3rem] text-[0.95rem] leading-snug sm:min-h-[1.5rem]"
+            aria-live="polite"
+            data-demo-caption
+          >
+            {demoSteps[last]!.caption}
+          </p>
+          <noscript>
+            <p class="mt-2 text-sm text-fg-3">{d.noJs}</p>
+          </noscript>
+        </div>
+      </div>
+
+      <ol class="demo-steps mt-6 grid gap-1.5 text-sm text-fg-3 sm:grid-cols-2">
+        {demoSteps.map((s, i) => (
+          <li class="flex gap-3" aria-current={i === last ? 'step' : undefined} data-demo-step={i}>
+            <span class="demo-step-n grid h-6 w-6 shrink-0 place-items-center rounded-full border border-line-2 font-mono text-[0.68rem]">
+              {i + 1}
+            </span>
+            <span class="pt-0.5" data-demo-step-text>
+              {s.caption}
+            </span>
+          </li>
+        ))}
+      </ol>
+    </div>
+
+    <!-- Video slot -->
+    <div id="demo-video" role="tabpanel" aria-labelledby="tab-video" class="mt-10" data-demo-video>
+      {video.src ? (
+        <figure class="card overflow-hidden">
+          <video
+            class="aspect-video w-full bg-black"
+            controls
+            preload="none"
+            playsinline
+            src={video.src}
+            poster={video.poster || undefined}
+          />
+          <figcaption class="border-t border-line px-5 py-3 text-sm text-fg-3">{d.video.caption}</figcaption>
+        </figure>
+      ) : (
+        <div
+          class="card grid aspect-video place-items-center p-8 text-center"
+          data-testid="video-placeholder"
+        >
+          <div>
+            <p class="font-mono text-xs text-fg-3">{video.durationLabel}</p>
+            <p class="mt-2 text-xl font-semibold">{d.video.placeholderTitle}</p>
+            <p class="mt-1 text-fg-2">{d.video.placeholderBody}</p>
+          </div>
+        </div>
+      )}
+    </div>
+  </div>
+</section>
+
+<style>
+  html.js [data-demo-tabs],
+  html.js [data-demo-controls] {
+    display: flex;
+  }
+  .demo-tab {
+    color: var(--fg-2);
+  }
+  .demo-tab[aria-selected='true'] {
+    background: var(--surface-2);
+    color: var(--fg);
+    box-shadow: inset 0 0 0 1px var(--line-2);
+  }
+</style>
+
+<script>
+  // Tabs work immediately; the player code loads when the demo gets close.
+  const root = document.querySelector<HTMLElement>('[data-demo]')!;
+  const videoPanel = document.querySelector<HTMLElement>('[data-demo-video]')!;
+  const tabs = [...document.querySelectorAll<HTMLButtonElement>('[data-demo-tabs] [role="tab"]')];
+  videoPanel.hidden = true;
+
+  const select = (tab: HTMLButtonElement) => {
+    tabs.forEach((t) => {
+      const on = t === tab;
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')!)!.hidden = !on;
+    });
+    if (tab.id === 'tab-video') root.dispatchEvent(new CustomEvent('demo:pause'));
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => select(t));
+    t.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      const next = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length]!;
+      select(next);
+      next.focus();
+    });
+  });
+
+  const load = () => import('../scripts/demo-player').then((m) => m.mountDemo(root));
+  const io = new IntersectionObserver(
+    (entries) => {
+      if (entries.some((e) => e.isIntersecting)) {
+        io.disconnect();
+        load();
+      }
+    },
+    { rootMargin: '600px 0px' },
+  );
+  io.observe(root);
+</script>

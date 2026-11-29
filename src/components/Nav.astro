@@ -1,0 +1,63 @@
+---
+import { config, bookingHref } from '../config';
+import { content } from '../content';
+const { nav } = content;
+---
+
+<header class="sticky top-0 z-50 border-b border-line/70 bg-bg/80 backdrop-blur-md">
+  <nav class="wrap flex h-16 items-center justify-between gap-4" aria-label="Main">
+    <a href="#top" class="text-[1.05rem] font-semibold tracking-tight">
+      {config.name}
+      <span class="text-accent" aria-hidden="true">
+        .
+      </span>
+    </a>
+    <ul class="hidden items-center gap-7 text-sm text-fg-2 md:flex">
+      {nav.links.map((l) => (
+        <li>
+          <a class="transition-colors hover:text-fg" href={l.href}>
+            {l.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+    <div class="flex items-center gap-2">
+      <a class="btn btn-primary !min-h-10 !px-4 !text-sm" href={bookingHref} data-cta="nav">
+        {nav.cta}
+      </a>
+      <details class="relative md:hidden">
+        <summary
+          class="btn btn-ghost !min-h-10 !px-3 !text-sm list-none [&::-webkit-details-marker]:hidden"
+          aria-label={nav.menu}
+        >
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 18 18"
+            aria-hidden="true"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+          >
+            <path d="M3 5h12M3 9h12M3 13h12"></path>
+          </svg>
+        </summary>
+        <ul class="card absolute right-0 mt-2 grid w-56 gap-1 p-2 text-sm" data-mobile-menu>
+          {nav.links.map((l) => (
+            <li>
+              <a class="block rounded-lg px-3 py-2.5 hover:bg-surface-2" href={l.href}>
+                {l.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </details>
+    </div>
+  </nav>
+</header>
+<script>
+  // Close the mobile menu after picking a link.
+  document
+    .querySelectorAll<HTMLAnchorElement>('[data-mobile-menu] a')
+    .forEach((a) => a.addEventListener('click', () => a.closest('details')?.removeAttribute('open')));
+</script>

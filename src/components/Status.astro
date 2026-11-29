@@ -1,0 +1,50 @@
+---
+import { config } from '../config';
+import { content } from '../content';
+const s = content.status;
+---
+
+<section id={s.id} class="section" aria-labelledby="status-title">
+  <div class="wrap">
+    <p class="eyebrow" data-reveal>
+      {s.eyebrow}
+    </p>
+    <h2 id="status-title" class="h2 mt-4 max-w-3xl" data-reveal>
+      {s.title}
+    </h2>
+    <div class="mt-12 grid gap-4 md:grid-cols-2">
+      <div class="card p-6 sm:p-8" data-reveal>
+        <h3 class="flex items-center gap-2 font-semibold">
+          <span class="h-2 w-2 rounded-full bg-good" aria-hidden="true"></span>
+          {s.todayTitle}
+        </h3>
+        <ul class="mt-5 grid gap-3">
+          {config.workingToday.map((i) => (
+            <li class="flex gap-3 text-fg-2">
+              <span class="text-good" aria-hidden="true">
+                ✓
+              </span>
+              {i}
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class="card border-dashed p-6 sm:p-8" data-reveal style="--d:1">
+        <h3 class="flex items-center gap-2 font-semibold">
+          <span class="h-2 w-2 rounded-full bg-accent" aria-hidden="true"></span>
+          {s.buildingTitle}
+        </h3>
+        <ul class="mt-5 grid gap-3">
+          {config.buildingWithPartners.map((i) => (
+            <li class="flex gap-3 text-fg-2">
+              <span class="text-accent" aria-hidden="true">
+                ○
+              </span>
+              {i}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>

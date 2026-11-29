@@ -1,0 +1,108 @@
+---
+import { content } from '../content';
+const s = content.stack;
+---
+
+<section id={s.id} class="section" aria-labelledby="stack-title">
+  <div class="wrap">
+    <p class="eyebrow" data-reveal>
+      {s.eyebrow}
+    </p>
+    <h2 id="stack-title" class="h2 mt-4" data-reveal>
+      {s.title}
+    </h2>
+    <p class="lead mt-5" data-reveal>
+      {s.intro}
+    </p>
+
+    <div
+      class="stack-diagram mt-14 grid items-center gap-4 lg:grid-cols-[1fr_5rem_auto_5rem_1fr] lg:gap-0"
+      data-reveal
+    >
+      <div class="card p-5">
+        <h3 class="text-sm font-semibold text-fg-3">{s.left.title}</h3>
+        <ul class="mt-3 grid gap-2">
+          {s.left.items.map((i) => (
+            <li class="rounded-lg border border-line bg-surface-2 px-3 py-2 text-sm">{i}</li>
+          ))}
+        </ul>
+      </div>
+
+      <svg
+        class="mx-auto h-12 w-4 lg:h-48 lg:w-full"
+        viewBox="0 0 80 192"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+      >
+        <g class="hidden lg:inline">
+          {[24, 60, 96, 132, 168].map((y, n) => (
+            <path
+              class="stack-line"
+              pathLength="1"
+              style={`--d:${n}`}
+              d={`M0 ${y} C 40 ${y}, 40 96, 80 96`}
+              vector-effect="non-scaling-stroke"
+            />
+          ))}
+        </g>
+        <path class="stack-line lg:hidden" pathLength="1" d="M40 0 V192" vector-effect="non-scaling-stroke" />
+      </svg>
+
+      <div class="stack-pulse card mx-auto w-full max-w-xs border-accent/50 p-6 text-center lg:w-56">
+        <p class="text-xl font-semibold tracking-tight">{s.middle.title}</p>
+        <ul class="mt-3 grid gap-1 text-sm text-fg-2">
+          {s.middle.lines.map((l) => (
+            <li>{l}</li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="relative flex flex-col items-center">
+        <svg
+          class="h-12 w-4 lg:h-48 lg:w-full"
+          viewBox="0 0 80 192"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <g class="hidden lg:inline">
+            {[48, 96, 144].map((y, n) => (
+              <path
+                class="stack-line"
+                pathLength="1"
+                style={`--d:${n + 5}`}
+                d={`M0 96 C 40 96, 40 ${y}, 80 ${y}`}
+                vector-effect="non-scaling-stroke"
+              />
+            ))}
+          </g>
+          <path
+            class="stack-line lg:hidden"
+            pathLength="1"
+            style="--d:5"
+            d="M40 0 V192"
+            vector-effect="non-scaling-stroke"
+          />
+        </svg>
+        <code class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-md border border-accent/40 bg-bg px-2 py-0.5 font-mono text-[0.7rem] text-accent lg:top-[38%]">
+          {s.connector}
+        </code>
+      </div>
+
+      <div class="card p-5">
+        <h3 class="text-sm font-semibold text-fg-3">{s.right.title}</h3>
+        <ul class="mt-3 grid gap-2">
+          {s.right.items.map((i) => (
+            <li class="rounded-lg border border-line bg-surface-2 px-3 py-2 text-sm">{i}</li>
+          ))}
+        </ul>
+      </div>
+    </div>
+
+    <ul class="mt-10 flex flex-wrap justify-center gap-2" data-reveal>
+      {s.notes.map((n) => (
+        <li class="rounded-full border border-line-2 px-3 py-1 text-sm text-fg-2">{n}</li>
+      ))}
+    </ul>
+    <p class="mx-auto mt-6 max-w-xl text-center text-xs text-fg-3">{s.disclaimer}</p>
+  </div>
+</section>
