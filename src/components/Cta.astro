@@ -1,0 +1,193 @@
+---
+import { config, bookingHref } from '../config';
+import { content } from '../content';
+const c = content.cta;
+const f = c.form;
+const { provider, endpoint } = config.form;
+// With JS off, the browser posts the form directly when a real endpoint is configured.
+const action = provider !== 'console' && endpoint ? endpoint : undefined;
+const field =
+  'mt-1.5 block w-full rounded-lg border border-line-2 bg-bg px-3 py-2.5 text-[0.95rem] text-fg placeholder:text-fg-3 aria-[invalid=true]:border-bad';
+---
+
+<section id={c.id} class="section relative overflow-hidden" aria-labelledby="cta-title">
+  <div class="grid-bg pointer-events-none absolute inset-0 rotate-180" aria-hidden="true"></div>
+  <div class="wrap relative grid gap-12 lg:grid-cols-[1fr_1.2fr] lg:gap-16">
+    <div>
+      <h2 id="cta-title" class="h2" data-reveal>
+        {c.title}
+      </h2>
+      <p class="lead mt-5" data-reveal>
+        {c.body}
+      </p>
+      <a class="btn btn-primary mt-8" href={bookingHref} data-cta="band" data-reveal>
+        {c.button}
+      </a>
+    </div>
+
+    <div class="card p-6 sm:p-8">
+      <h3 class="text-lg font-semibold tracking-tight">{c.or}</h3>
+      <form
+        class="mt-6 grid gap-5"
+        method="post"
+        action={action}
+        novalidate
+        data-apply-form
+        data-provider={provider}
+        data-endpoint={endpoint}
+        data-errors={JSON.stringify(f.errors)}
+      >
+        <div class="grid gap-5 sm:grid-cols-2">
+          <div>
+            <label for="f-name" class="text-sm font-medium">
+              {f.name}
+            </label>
+            <input
+              id="f-name"
+              name="name"
+              required
+              autocomplete="name"
+              class={field}
+              aria-describedby="f-name-err"
+            />
+            <p id="f-name-err" class="mt-1 text-sm text-bad" data-err></p>
+          </div>
+          <div>
+            <label for="f-email" class="text-sm font-medium">
+              {f.email}
+            </label>
+            <input
+              id="f-email"
+              name="email"
+              type="email"
+              required
+              autocomplete="email"
+              class={field}
+              aria-describedby="f-email-err"
+            />
+            <p id="f-email-err" class="mt-1 text-sm text-bad" data-err></p>
+          </div>
+          <div>
+            <label for="f-company" class="text-sm font-medium">
+              {f.company}
+            </label>
+            <input
+              id="f-company"
+              name="company"
+              required
+              autocomplete="organization"
+              class={field}
+              aria-describedby="f-company-err"
+            />
+            <p id="f-company-err" class="mt-1 text-sm text-bad" data-err></p>
+          </div>
+          <div>
+            <label for="f-role" class="text-sm font-medium">
+              {f.role}
+            </label>
+            <input
+              id="f-role"
+              name="role"
+              required
+              autocomplete="organization-title"
+              class={field}
+              aria-describedby="f-role-err"
+            />
+            <p id="f-role-err" class="mt-1 text-sm text-bad" data-err></p>
+          </div>
+        </div>
+
+        <fieldset aria-describedby="f-tools-hint f-tools-err" data-tools>
+          <legend class="text-sm font-medium">{f.tools}</legend>
+          <p id="f-tools-hint" class="text-sm text-fg-3">
+            {f.toolsHint}
+          </p>
+          <div class="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-3">
+            {f.toolOptions.map((o, i) => (
+              <label class="flex min-h-11 cursor-pointer items-center gap-2.5 rounded-lg border border-line-2 px-3 py-2 text-sm has-[:checked]:border-accent has-[:checked]:bg-accent-soft">
+                <input
+                  type="checkbox"
+                  name="tools"
+                  value={o}
+                  class="h-4 w-4 accent-[var(--accent)]"
+                  id={`f-tool-${i}`}
+                />
+                {o}
+              </label>
+            ))}
+          </div>
+          <p id="f-tools-err" class="mt-1 text-sm text-bad" data-err></p>
+          <div class="mt-3" data-other hidden>
+            <label for="f-other" class="text-sm font-medium">
+              {f.otherLabel}
+            </label>
+            <input id="f-other" name="toolsOther" class={field} aria-describedby="f-other-err" />
+            <p id="f-other-err" class="mt-1 text-sm text-bad" data-err></p>
+          </div>
+        </fieldset>
+
+        <div>
+          <label for="f-volume" class="text-sm font-medium">
+            {f.volume}
+          </label>
+          <select id="f-volume" name="volume" required class={field} aria-describedby="f-volume-err">
+            <option value="">{f.volumePlaceholder}</option>
+            {f.volumeOptions.map((o) => (
+              <option>{o}</option>
+            ))}
+          </select>
+          <p id="f-volume-err" class="mt-1 text-sm text-bad" data-err></p>
+        </div>
+
+        <div>
+          <label for="f-mistake" class="text-sm font-medium">
+            {f.mistake}
+          </label>
+          <p id="f-mistake-hint" class="text-sm text-fg-3">
+            {f.mistakeHint}
+          </p>
+          <textarea
+            id="f-mistake"
+            name="mistake"
+            rows="3"
+            class={field}
+            aria-describedby="f-mistake-hint"
+          ></textarea>
+        </div>
+
+        <div class="flex flex-col gap-3">
+          <button
+            type="submit"
+            class="btn btn-primary w-full sm:w-auto sm:self-start"
+            data-submit
+            data-label={f.submit}
+            data-sending={f.sending}
+          >
+            {f.submit}
+          </button>
+          <p class="text-sm text-fg-3">{f.privacy}</p>
+          <noscript>
+            <p class="text-sm text-fg-2">{f.noJs}</p>
+          </noscript>
+        </div>
+
+        <div role="status" aria-live="polite" tabindex="-1" class="rounded-lg focus:outline-none" data-result>
+          <div hidden data-success class="rounded-lg border border-good/50 p-4">
+            <p class="font-semibold text-good">{f.success.title}</p>
+            <p class="mt-1 text-fg-2">{f.success.body}</p>
+          </div>
+          <div hidden data-error class="rounded-lg border border-bad/50 p-4">
+            <p class="font-semibold text-bad">{f.error.title}</p>
+            <p class="mt-1 text-fg-2">{f.error.body}</p>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initApplyForm } from '../scripts/apply-form';
+  const form = document.querySelector<HTMLFormElement>('[data-apply-form]');
+  if (form) initApplyForm(form, JSON.parse(form.dataset.errors!));
+</script>

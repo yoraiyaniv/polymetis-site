@@ -1,0 +1,46 @@
+---
+import { content } from '../content';
+const p = content.problem;
+---
+
+<section id={p.id} class="section" aria-labelledby="problem-title">
+  <div class="wrap">
+    <p class="eyebrow" data-reveal>
+      {p.eyebrow}
+    </p>
+    <h2 id="problem-title" class="h2 mt-4 max-w-2xl" data-reveal>
+      {p.title}
+    </h2>
+    <ol class="mt-12 grid gap-4 md:grid-cols-3">
+      {p.cards.map((c, i) => (
+        <li class="card relative p-6" data-reveal style={`--d:${i}`}>
+          <span class="font-mono text-xs text-accent">{c.step}</span>
+          <h3 class="mt-3 text-lg font-semibold tracking-tight">{c.title}</h3>
+          <p class="mt-2 leading-relaxed text-fg-2">{c.body}</p>
+          {i < 2 && (
+            <span
+              class="absolute -right-3 top-1/2 z-10 hidden h-6 w-6 -translate-y-1/2 place-items-center rounded-full border border-line bg-bg text-xs text-fg-3 md:grid"
+              aria-hidden="true"
+            >
+              →
+            </span>
+          )}
+        </li>
+      ))}
+    </ol>
+    <div class="mt-10 grid gap-8 md:grid-cols-[1fr_1.3fr] md:items-start">
+      <div data-reveal>
+        <h3 class="text-sm font-semibold text-fg-3">{p.costsLabel}</h3>
+        <ul class="mt-3 flex flex-wrap gap-2">
+          {p.costs.map((c) => (
+            <li class="rounded-full border border-bad/40 px-3 py-1 text-sm text-bad">{c}</li>
+          ))}
+        </ul>
+      </div>
+      <div class="border-l-2 border-accent pl-5" data-reveal>
+        <h3 class="font-semibold">{p.why.title}</h3>
+        <p class="mt-2 leading-relaxed text-fg-2">{p.why.body}</p>
+      </div>
+    </div>
+  </div>
+</section>

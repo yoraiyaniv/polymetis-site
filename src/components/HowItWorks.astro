@@ -1,0 +1,140 @@
+---
+import { content } from '../content';
+const h = content.howItWorks;
+const v = h.visuals;
+---
+
+<section id={h.id} class="section" aria-labelledby="hiw-title">
+  <div class="wrap">
+    <p class="eyebrow" data-reveal>
+      {h.eyebrow}
+    </p>
+    <h2 id="hiw-title" class="h2 mt-4" data-reveal>
+      {h.title}
+    </h2>
+    <p class="lead mt-5" data-reveal>
+      {h.intro}
+    </p>
+
+    <div class="mt-14 grid gap-10 lg:grid-cols-[14rem_1fr] lg:gap-16">
+      <!-- Desktop progress rail -->
+      <nav class="hiw-rail hidden lg:block" aria-label="Steps">
+        <ol class="sticky top-28 grid gap-1">
+          {h.steps.map((s, i) => (
+            <li>
+              <a
+                href={`#step-${s.key}`}
+                class="flex items-center gap-3 rounded-lg py-2 text-fg-3 transition-colors hover:text-fg"
+                data-rail={s.key}
+                aria-current={i === 0 ? 'step' : undefined}
+              >
+                <span
+                  class="hiw-rail-dot h-2.5 w-2.5 rounded-full border border-line-2 transition-colors"
+                  aria-hidden="true"
+                />
+                <span class="font-mono text-xs">0{i + 1}</span>
+                <span class="font-medium">{s.name}</span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      </nav>
+
+      <!-- Steps: vertical stepper on mobile, scroll sequence on desktop -->
+      <ol class="relative grid gap-6 lg:gap-[22vh] lg:pb-[10vh]">
+        <span class="absolute bottom-6 left-[1.2rem] top-6 w-px bg-line lg:hidden" aria-hidden="true"></span>
+        {h.steps.map((s, i) => (
+          <li
+            id={`step-${s.key}`}
+            class="hiw-step card relative ml-10 grid gap-6 p-6 sm:p-7 lg:ml-0 lg:grid-cols-[1fr_1.1fr] lg:items-center"
+            data-step={s.key}
+          >
+            <span
+              class="hiw-num absolute -left-10 top-6 grid h-8 w-8 place-items-center rounded-full border border-line-2 bg-bg font-mono text-xs lg:static lg:hidden"
+              aria-hidden="true"
+            >
+              {i + 1}
+            </span>
+            <div>
+              <p class="font-mono text-xs text-fg-3">Step 0{i + 1}</p>
+              <h3 class="mt-2 text-2xl font-semibold tracking-tight">{s.name}</h3>
+              <p class="mt-2 text-lg">{s.line}</p>
+              <p class="mt-3 leading-relaxed text-fg-2">{s.detail}</p>
+            </div>
+
+            <div class="rounded-xl border border-line bg-bg-2 p-4 text-sm" aria-hidden="true">
+              {s.key === 'watch' && (
+                <ul class="grid gap-2">
+                  {v.watchCases.map((c) => (
+                    <li class="flex items-center justify-between gap-3 rounded-lg bg-surface px-3 py-2">
+                      <span>
+                        <span class="block font-mono text-[0.7rem] text-fg-3">{c.id}</span>
+                        {c.label}
+                      </span>
+                      <span class="shrink-0 text-xs text-fg-3">{c.state}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {s.key === 'detect' && (
+                <ul class="grid gap-2">
+                  {v.detectSignals.map((sig) => (
+                    <li class="flex items-center gap-2 rounded-lg border border-accent/40 bg-accent-soft px-3 py-2">
+                      <span class="font-mono font-bold text-accent">!</span>
+                      {sig}
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {s.key === 'learn' && (
+                <div class="rounded-lg bg-surface p-3">
+                  <p class="font-medium">{v.learnTitle}</p>
+                  <div class="mt-3 flex items-center justify-between gap-3">
+                    <span class="text-xs text-fg-3">{v.learnStatus}</span>
+                    <span class="rounded-md bg-accent px-3 py-1 text-xs font-semibold text-accent-fg">
+                      {v.learnApprove}
+                    </span>
+                  </div>
+                </div>
+              )}
+              {s.key === 'reuse' && (
+                <div class="grid gap-2">
+                  <code class="block break-words rounded-lg bg-surface px-3 py-2 font-mono text-xs text-fg-2">
+                    {v.reuseCall}
+                  </code>
+                  <p class="flex items-center justify-between gap-3 rounded-lg border border-accent/40 bg-accent-soft px-3 py-2">
+                    <span class="font-mono text-xs">{v.reuseResult}</span>
+                    <span class="text-[0.7rem] text-fg-3">{v.reuseNote}</span>
+                  </p>
+                </div>
+              )}
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Light up the step nearest the middle of the screen.
+  const steps = [...document.querySelectorAll<HTMLElement>('[data-step]')];
+  const rail = [...document.querySelectorAll<HTMLElement>('[data-rail]')];
+  const setActive = (key: string) => {
+    steps.forEach((s) => s.classList.toggle('is-active', s.dataset.step === key));
+    rail.forEach((r) =>
+      r.dataset.rail === key ? r.setAttribute('aria-current', 'step') : r.removeAttribute('aria-current'),
+    );
+  };
+  if (steps[0]?.dataset.step) setActive(steps[0].dataset.step);
+  const io = new IntersectionObserver(
+    (entries) => {
+      for (const e of entries) {
+        const key = (e.target as HTMLElement).dataset.step;
+        if (e.isIntersecting && key) setActive(key);
+      }
+    },
+    { rootMargin: '-45% 0px -45% 0px' },
+  );
+  steps.forEach((s) => io.observe(s));
+</script>

@@ -1,0 +1,56 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Nav from '../components/Nav.astro';
+import Hero from '../components/Hero.astro';
+import Problem from '../components/Problem.astro';
+import Statement from '../components/Statement.astro';
+import HowItWorks from '../components/HowItWorks.astro';
+import Demo from '../components/Demo.astro';
+import LessonCard from '../components/LessonCard.astro';
+import Stack from '../components/Stack.astro';
+import Trust from '../components/Trust.astro';
+import Status from '../components/Status.astro';
+import Program from '../components/Program.astro';
+import Cta from '../components/Cta.astro';
+import Faq from '../components/Faq.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout>
+  <a href="#main" class="skip-link btn btn-primary">
+    Skip to content
+  </a>
+  <Nav />
+  <main id="main">
+    <Hero />
+    <Problem />
+    <Statement />
+    <HowItWorks />
+    <Demo />
+    <LessonCard />
+    <Stack />
+    <Trust />
+    <Status />
+    <Program />
+    <Cta />
+    <Faq />
+  </main>
+  <Footer />
+</Layout>
+
+<script>
+  // Scroll reveals. CSS only hides [data-reveal] when JS runs and motion is allowed.
+  const els = document.querySelectorAll('[data-reveal]');
+  const io = new IntersectionObserver(
+    (entries) => {
+      for (const e of entries) {
+        if (e.isIntersecting) {
+          e.target.classList.add('is-in');
+          io.unobserve(e.target);
+        }
+      }
+    },
+    { rootMargin: '0px 0px -8% 0px' },
+  );
+  els.forEach((el) => io.observe(el));
+</script>

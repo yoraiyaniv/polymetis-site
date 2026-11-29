@@ -1,0 +1,43 @@
+---
+import { config } from '../config';
+import { content } from '../content';
+const f = content.footer;
+const year = new Date().getFullYear();
+const legal = [
+  { href: config.legal.privacyUrl, label: f.privacy },
+  { href: config.legal.termsUrl, label: f.terms },
+].filter((l) => l.href);
+---
+
+<footer class="border-t border-line py-12">
+  <div class="wrap flex flex-col gap-8 text-sm text-fg-3 md:flex-row md:items-start md:justify-between">
+    <div>
+      <p class="text-base font-semibold text-fg">
+        {config.name}
+        <span class="text-accent" aria-hidden="true">
+          .
+        </span>
+      </p>
+      <p class="mt-2 max-w-md">{f.simulatedNote}</p>
+    </div>
+    <div class="flex flex-col gap-2 md:items-end">
+      <a class="text-fg-2 hover:text-fg" href={`mailto:${config.contactEmail}`}>
+        {config.contactEmail}
+      </a>
+      {legal.length > 0 && (
+        <ul class="flex gap-4">
+          {legal.map((l) => (
+            <li>
+              <a class="hover:text-fg" href={l.href}>
+                {l.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
+      <p>
+        © {year} {config.name}
+      </p>
+    </div>
+  </div>
+</footer>

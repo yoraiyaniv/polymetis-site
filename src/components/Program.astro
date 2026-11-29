@@ -1,0 +1,67 @@
+---
+import { config } from '../config';
+import { content } from '../content';
+const p = content.program;
+const t = config.program;
+const ask = [t.ticketsAsk, t.contactAsk, t.callAsk];
+const get = [p.getItems[0], t.terms, p.getItems[1]];
+const weeks = [t.auditWeek, t.liveWeeks];
+---
+
+<section id={p.id} class="section bg-bg-2" aria-labelledby="program-title">
+  <div class="wrap">
+    <p class="eyebrow" data-reveal>
+      {p.eyebrow}
+    </p>
+    <h2 id="program-title" class="h2 mt-4 max-w-2xl" data-reveal>
+      {p.title}
+    </h2>
+    <p class="lead mt-5" data-reveal>
+      {p.intro}
+    </p>
+
+    <div class="mt-12 grid gap-4 lg:grid-cols-3">
+      <div class="card p-6 sm:p-7" data-reveal>
+        <h3 class="font-semibold">{p.askTitle}</h3>
+        <ul class="mt-4 grid gap-3 text-fg-2">
+          {ask.map((i) => (
+            <li class="flex gap-3">
+              <span class="text-fg-3" aria-hidden="true">
+                —
+              </span>
+              {i}
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class="card border-accent/40 p-6 sm:p-7" data-reveal style="--d:1">
+        <h3 class="font-semibold">{p.getTitle}</h3>
+        <ul class="mt-4 grid gap-3 text-fg-2">
+          {get.map((i) => (
+            <li class="flex gap-3">
+              <span class="text-accent" aria-hidden="true">
+                +
+              </span>
+              {i}
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class="card p-6 sm:p-7" data-reveal style="--d:2">
+        <h3 class="font-semibold">{p.runTitle}</h3>
+        <ol class="relative mt-4 grid gap-5">
+          {p.runSteps.map((s, i) => (
+            <li class="grid grid-cols-[auto_1fr] gap-x-3">
+              <span class="mt-1 h-2.5 w-2.5 rounded-full border-2 border-accent" aria-hidden="true" />
+              <div>
+                <p class="font-mono text-xs text-accent">{weeks[i]}</p>
+                <p class="font-medium">{s.label}</p>
+                <p class="mt-1 text-sm leading-relaxed text-fg-2">{s.body}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
